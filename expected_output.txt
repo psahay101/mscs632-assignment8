@@ -1,0 +1,144 @@
+% 1. Facts
+
+?- parent(arthur, robert).
+true.
+
+?- female(susan).
+true.
+
+?- male(susan).
+false.
+
+% 2. Children of a person
+
+?- parent(robert, Child).
+Child = kevin ;
+Child = emily ;
+Child = jason.
+
+?- children_of(linda, Children).
+Children = [michael, sarah].
+
+?- children_of(noah, Children).
+Children = [].
+
+% 3. Grandparents (recursive ancestor_at/3 with N = 2)
+
+?- grandparent(G, noah).
+G = robert ;
+G = susan.
+
+?- grandchildren_of(walter, Grandchildren).
+Grandchildren = [chloe, emily, jason, kevin, ryan].
+
+?- great_grandparent(G, noah).
+G = arthur ;
+G = margaret ;
+G = walter ;
+G = helen.
+
+% 4. Siblings of a person
+
+?- sibling(kevin, S).
+S = emily ;
+S = jason.
+
+?- siblings_of(sarah, Siblings).
+Siblings = [daniel, michael].
+
+?- full_sibling(sarah, S).
+S = michael.
+
+?- half_sibling(sarah, S).
+S = daniel.
+
+?- brother(B, emily).
+B = kevin ;
+B = jason.
+
+% 5. Cousins, uncles, and aunts
+
+?- cousin(kevin, ryan).
+true.
+
+?- cousin(kevin, emily).
+false.
+
+?- cousins_of(kevin, Cousins).
+Cousins = [chloe, michael, olivia, ryan, sarah].
+
+?- cousins_of(daniel, Cousins).
+Cousins = [].
+
+?- second_cousin(noah, lucas).
+true.
+
+?- uncle(U, kevin).
+U = james ;
+U = david.
+
+?- aunt(A, kevin).
+A = linda.
+
+% 6. Recursion: descendants and ancestors
+
+?- descendants_of(arthur, Descendants).
+Descendants = [ava, emily, james, jason, kevin, linda, lucas, mia, michael,
+               noah, olivia, robert, sarah].
+
+?- ancestors_of(noah, Ancestors).
+Ancestors = [amy, arthur, helen, kevin, margaret, robert, susan, walter].
+
+?- ancestor(walter, leo).
+true.
+
+?- ancestor(arthur, daniel).
+false.
+
+?- ancestor_at(A, leo, N).
+A = ryan, N = 1 ;
+A = grace, N = 1 ;
+A = walter, N = 3 ;
+A = helen, N = 3 ;
+A = david, N = 2 ;
+A = nancy, N = 2.
+
+% 7. Naming a relationship
+
+?- relationship(noah, arthur, R).
+R = 'great-grandson'.
+
+?- relationship(arthur, noah, R).
+R = 'great-grandfather'.
+
+?- relationship(daniel, michael, R).
+R = 'half-brother'.
+
+?- relationship(james, lucas, R).
+R = 'great-uncle'.
+
+?- relationship(kevin, lucas, R).
+R = 'cousin once removed'.
+
+?- relationship(noah, lucas, R).
+R = 'second cousin'.
+
+?- relationship(kevin, amy, R).
+false.
+
+% 8. The whole tree (recursive print_tree/1)
+
+?- print_tree(walter).
+walter & helen
+    susan & robert
+        kevin & amy
+            noah
+            mia
+        emily
+        jason
+    david & nancy
+        ryan & grace
+            leo
+        chloe
+true.
+
